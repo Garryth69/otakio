@@ -178,6 +178,17 @@ function Engines.MangaCatalog(cfg)
 			end
 		end
 		if #out == 0 then
+			-- 2026 layout (ReadSNK "theme-a"): li[data-chapter-entry] > a[href^=/chapters/]
+			for _, a in ipairs(doc:select("li[data-chapter-entry] > a[href]")) do
+				local href = a:attr("abs:href")
+				if href ~= "" and not seen[href] then
+					seen[href] = true
+					local t = a:selectFirst("time[datetime]")
+					out[#out + 1] = {Name = textOf(a, ".chapter-row-copy") or trim(a:text()), Link = pathOf(href), Date = t and sub(t:attr("datetime"), 1, 10) or nil}
+				end
+			end
+		end
+		if #out == 0 then
 			for _, el in ipairs(doc:select("tbody > tr")) do
 				local a = el:selectFirst("a.btn-primary, a[href]")
 				if a and a:attr("href") ~= "" then
@@ -192,7 +203,7 @@ function Engines.MangaCatalog(cfg)
 		local doc = Http.getDocument(url, headers(self))
 		local imgs = doc:select(cfg.pageSelector or "img[data-src]")
 		if imgs:size() == 0 then
-			imgs = doc:select("div.pages img.pages__img, img.pages__img, .js-pages-container img")
+			imgs = doc:select("div.pages img.pages__img, img.pages__img, .js-pages-container img, figure[data-page-slot] img")
 		end
 		if imgs:size() == 0 then
 			-- single-series sites hosting the pages on Blogger
@@ -1126,7 +1137,13 @@ function Engines.MangaK(cfg)
 	function p:prepareChapter(chapter, dt)
 		local url = absolute(cfg.baseUrl, chapter.Link)
 		local props = pageProps(url).pageProps or {}
-		addPages(dt, (props.initialChapter or {}).images or {}, cfg.baseUrl .. "/")
+		local ch = props.initialChapter or {}
+		-- Older builds sent "images" as URL strings; current ones send "pages" as {url, width, height}.
+		local list = {}
+		for _, pg in ipairs(type(ch.pages) == "table" and ch.pages or ch.images or {}) do
+			list[#list + 1] = type(pg) == "table" and pg.url or pg
+		end
+		addPages(dt, list, cfg.baseUrl .. "/")
 	end
 	function p:loadChapterPage(link, dt)
 		dt.Link = link

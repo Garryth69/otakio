@@ -170,6 +170,10 @@ SCENARIOS = {
                      ("wait", 40), "RIGHT", ("wait", 10), "CROSS", ("wait", 90)] + ["DOWN", ("wait", 8)] * 14 + ["UP", ("wait", 8)] * 6
                     + [("wait", 30)],
     "importread": [("wait", 30), "DOWN", "RIGHT", "CROSS", ("wait", 120), "DOWN", "CROSS", ("wait", 200), "RIGHT", ("wait", 100)],
+    # fresh --tmp with the import fixtures: imports only the long strip (E, 1440 x 10000 JPEG pages), opens it in
+    # webtoon mode and scrolls through it (slices decode and free as they pass; no texture-memory retry storm)
+    "longstrip": [("wait", 60), "R", "R", "R", "R", "R", "R", ("wait", 90)] + ["DOWN"] * 5 + ["SQUARE", ("wait", 120)] + ["L"] * 6 +
+                 [("wait", 60), "DOWN", "CROSS", ("wait", 120), "DOWN", "CROSS", ("wait", 200)] + ["DOWN"] * 120 + [("wait", 60)],
     # needs a library (--tmp): Triangle refreshes it online, then the Updates tab shows what was found
     "refresh": [("wait", 60), "TRIANGLE", ("wait", 900), "R", ("wait", 60)],
     # an installed extension older than the catalog: startup notice, Extensions > Updates tab, update it
@@ -212,6 +216,8 @@ SCENARIOS = {
     "savepng": [("wait", 30), "DOWN", "RIGHT", "RIGHT", "CROSS", ("wait", 120), "DOWN", "CROSS", ("wait", 200), "RIGHT", ("wait", 80),
                 "START", ("wait", 40), ("touch", 930, 40), ("wait", 30), "UP", "CROSS", ("wait", 60)],
     # Extensions > Available with every language chip, then the Downloads tab
+    # every language chip in turn (no language chosen: all groups): the chip row scrolls to keep the selected one visible
+    "extchips": ["R", "R", "R", "R", ("wait", 120)] + ["START"] * 15 + [("wait", 30)],
     "extlang": ["R", "R", "R", "R", ("wait", 120), "SQUARE", ("wait", 30), "START", "START", "START", "START", ("wait", 30),
                 "L", "L", "L", ("wait", 30)],
     # settings: theme dialog, categories, backup create/restore
@@ -355,7 +361,7 @@ def seed_library(data_dir, n):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenario", nargs="?", default="tour")
-    ap.add_argument("--lang", type=int, default=1, help="System language id (1=English, 17=pt-BR)")
+    ap.add_argument("--lang", type=int, default=1, help="System language id (1=English, 17=pt-BR, 9=Korean, 16=Polish, 19=Turkish; see language.lua)")
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--online", action="store_true", help="perform real HTTP requests")
     ap.add_argument("--tls12", action="store_true", help="emulate the old NOBORU engine (TLS 1.2 only)")

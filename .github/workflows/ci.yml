@@ -59,6 +59,7 @@ jobs:
           python tools/tests/test_sim_maintenance.py
           python tools/tests/test_sim_patches.py
           python tools/tests/test_sim_backup.py
+          python tools/tests/test_sim_langgroups.py
           python tools/tests/test_sim_touch.py
           python tools/tests/test_sim_details.py
 
@@ -67,7 +68,7 @@ jobs:
 
       - name: Simulated Vita (offline scenarios)
         run: |
-          for s in tour extensions settings lang about extlang opensrc idleclock dlviews downloads themepick alltabs                    importempty browselang readerselect settingstree autobackup hinttap hinthold quicktap; do
+          for s in tour extensions settings lang about extlang opensrc idleclock dlviews downloads themepick alltabs extchips importempty browselang readerselect settingstree autobackup hinttap hinthold quicktap; do
             echo "::group::$s"
             python tools/tests/sim.py "$s"
             echo "::endgroup::"
@@ -94,6 +95,11 @@ jobs:
           # the imported titles reached the library and "Save image" wrote a file
           test -s "$T/ux0/data/otakio/save.dat"
           ls "$T/ux0/data/otakio/pictures/" | grep -q .
+          # a long strip (1440 x 10000 JPEG pages, decoded in slices) imported on its own and scrolled in webtoon mode
+          L="$RUNNER_TEMP/sim-long"
+          python tools/tests/make_import_fixtures.py "$L"
+          python tools/tests/sim.py longstrip --tmp "$L" --keep --set 'ReaderDirection = "WEBTOON"'
+          grep -q "reader: IMPORTED / E Long Strip" "$L/ux0/data/otakio/log.txt"
 
       - name: Release VPK builds
         run: python tools/build_vpk.py --name Otakio-ci.vpk

@@ -75,15 +75,23 @@ def fake_probe(entry):
 
 
 ps.probe_entry = fake_probe
-results = {"x": {"status": "dead", "popular": 0}, "y": {"status": "ok", "popular": 9}}
-ps.detect_moves([{"id": "x", "baseUrl": old, "file": ext}, {"id": "y", "baseUrl": old, "file": ext}], results, 2, verbose=False)
+results = {"x": {"status": "dead", "popular": 0}, "y": {"status": "ok", "popular": 9},
+           "z": {"status": "partial", "popular": 14, "chapters": 0, "pages": 0}}
+ps.detect_moves([{"id": k, "baseUrl": old, "file": ext} for k in ("x", "y", "z")], results, 2, verbose=False)
 assert results["x"]["status"] == "ok" and results["x"]["movedTo"] == NEW, results["x"]
 assert NEW in seen["file"] and old not in seen["file"], seen
-assert "movedTo" not in results["y"], "a source whose list loads is not touched"
+assert "movedTo" not in results["y"], "a source that works is not touched"
+assert results["z"]["status"] == "ok" and results["z"]["movedTo"] == NEW, "a partial source (list, no pages) moves too"
+
+# a move that isn't better is ignored: the partial result stays without movedTo
+ps.probe_entry = lambda entry: (entry["id"], {"status": "partial", "popular": 14, "chapters": 0, "pages": 0})
+results = {"z": {"status": "partial", "popular": 14, "chapters": 0, "pages": 0}}
+ps.detect_moves([{"id": "z", "baseUrl": old, "file": ext}], results, 1, verbose=False)
+assert "movedTo" not in results["z"], results["z"]
 
 # the index entry follows health.json
 entry = {"id": "x"}
-ps.set_moved(entry, results["x"])
+ps.set_moved(entry, {"status": "ok", "movedTo": NEW})
 assert entry["movedTo"] == NEW
 ps.set_moved(entry, {"status": "ok"})
 assert "movedTo" not in entry

@@ -45,8 +45,9 @@ tab offers it with one click.
   third-party website, the way a browser would.
 - This project has no affiliation with the listed websites, publishers or authors. Site names only identify where an
   extension reads from.
-- No extension works around anti-bot protection (Cloudflare and similar), paywalls or logins. Sites that require that
-  are marked as down.
+- Extensions only read the free content every visitor sees. Where a site's own check is passed by the browser on its
+  own (a proof of work), an extension passes it the same way keiyoushi's extensions do. No extension solves captchas
+  or Cloudflare challenges, logs in or unlocks paid content. Sites that require that are marked as down.
 - **Removal requests:** see [REMOVAL.md](REMOVAL.md). Removed sources are listed in [REMOVED.md](REMOVED.md).
 - Support the authors: buy official releases and use official services.
 

@@ -191,10 +191,12 @@ def probe_moved(entry, new_origin):
 
 
 def detect_moves(entries, results, workers=8, verbose=True):
-    """Sources whose list doesn't load: if their address now leads to another domain where the extension works
-    better, the result becomes that one, with movedTo = the new address"""
+    """Sources that don't fully work (dead, or partial: a list but no chapters or pages): if their address now leads to
+    another domain where the extension works better, the result becomes that one, with movedTo = the new address.
+    Partial ones count too: an old domain often still serves the list (or the extension has the list built in, like
+    MangaCatalog's series) while chapters and pages only work on the new one."""
     rank = {"ok": 2, "partial": 1, "dead": 0}
-    cands = [en for en in entries if en.get("baseUrl") and not (results.get(en["id"]) or {}).get("popular")]
+    cands = [en for en in entries if en.get("baseUrl") and (results.get(en["id"]) or {}).get("status") != "ok"]
 
     def one(en):
         new = find_move(en["baseUrl"])

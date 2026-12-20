@@ -84,3 +84,6 @@ eq(total, 200000, "html steps cover the whole page")
 assert(worst <= 66, "first HTML step too long: " .. worst .. " ms")
 assert(htmlSteps[#htmlSteps - 1] * 0.004 <= 18, "HTML steps did not adapt: " .. htmlSteps[#htmlSteps - 1])
 print("native step tests OK")
+
+-- the fake engine decoders must not leak into the tests that run after this one in the same Lua state
+JsonNative, HtmlNative, Timer = nil, nil, nil

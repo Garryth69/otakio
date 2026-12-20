@@ -24,12 +24,14 @@ there.
    - no LAN addresses (the console's FTP address lives only in the maintainer's local scripts).
 
    Commits use the account's GitHub noreply email.
-4. **Never work around protections:**
-   - no Cloudflare or captcha solving;
-   - no logins, paid-chapter unlocking or hotlink bypasses;
-   - no rotating API keys.
+4. **Read sites the way keiyoushi's extensions do, nothing more.** For free content that every visitor sees, an
+   extension may do what keiyoushi's extension for that site does: pass a check a browser passes on its own (a
+   JavaScript proof of work, a cookie the site's script sets), sign requests like the site's web app, send the
+   Referer the site expects, or decode images its own reader decodes for every visitor. Never:
+   - captchas a person has to solve, or Cloudflare "Just a moment" pages (they need a real browser);
+   - logins, paid-chapter unlocking or DRM.
 
-   A protected site stays marked as down.
+   A site that needs more than that stays marked as down.
 5. **Release VPKs bundle no extensions.** Users add the catalog themselves; only test VPKs use `--with-catalog`.
 6. **Test on the console after every step.** Build a test VPK and give it to the maintainer to install. The PC
    simulator doesn't catch everything (memory, GPU, real network).
@@ -94,7 +96,9 @@ Start every maintenance session by reading the *Catalog status* issue.
 ## Fixing a broken source
 
 1. Find why with `python tools/trace_source.py <id>`.
-   - **Cloudflare or a "checking your browser" page:** protected. Leave it.
+   - **Cloudflare "Just a moment" page or a captcha:** needs a real browser. Leave it.
+   - **The site's own check (a proof of work, a signed API):** see how keiyoushi's extension passes it and do the
+     same (example: `repo/native/mangatube.lua`).
    - **Site gone:** the 90-day rule removes it.
    - **Layout or theme changed:** look at keiyoushi's current code for that site
      (`keiyoushi/extensions-source`, `src/<lang>/<name>`, and `lib-multisrc/<theme>` for themes).
@@ -125,6 +129,6 @@ Start every maintenance session by reading the *Catalog status* issue.
 
 - force-push, rewrite published history, or delete releases;
 - commit `repo/`, build outputs, engine binaries other than `source/eboot.bin`, or local helper scripts;
-- add a source that needs an account, payment or a protection bypass;
+- add a source that needs an account, payment, a captcha or a Cloudflare challenge;
 - remove the Lua fallbacks or the extension sandbox;
 - merge the catalog with removals you haven't looked at, when the robots held them back.

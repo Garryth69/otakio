@@ -2235,7 +2235,11 @@ local PI = math.pi
 local function lazySliceTick(image, k, center, half, axis)
 	local slice = image[k]
 	if center + half > -axis and center - half < axis * 2 then
-		if not slice and not (image.Keys[k] and Threads.check(image.Keys[k])) then
+		local wait = image.Wait and image.Wait[k]
+		if wait and wait > 0 then
+			-- the last try found no texture memory (net.lua): don't ask again on every frame
+			image.Wait[k] = wait - 1
+		elseif not slice and not (image.Keys[k] and Threads.check(image.Keys[k])) then
 			image.Keys[k] = image.Keys[k] or {}
 			local visible = center + half > 0 and center - half < axis
 			Threads.insertTask(image.Keys[k], {Type = "ImageSlice", Plan = image, Slice = k, Priority = visible and Threads.URGENT or Threads.NORMAL})

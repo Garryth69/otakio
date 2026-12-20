@@ -647,7 +647,8 @@ local REPLACED_BY = {
 	["noboru.inmangaspa"] = "otakio.inmanga",
 	["noboru.vercomicspornoesp"] = "otakio.vercomicsporno",
 	["kei.es.mhscans"] = "otakio.mhscans",
-	["kei.en.keroscans"] = "otakio.keroscans"
+	["kei.en.keroscans"] = "otakio.keroscans",
+	["kei.es.mangatv"] = "otakio.mangatv"
 }
 
 local function migrateReplaced()

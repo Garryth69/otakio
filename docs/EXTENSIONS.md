@@ -88,6 +88,26 @@ end
 The methods run inside a coroutine. Network calls give the frame back on their own; a long loop of your own should
 call `coroutine.yield(false)` now and then.
 
+### A theme with one part of its own
+
+When a site still uses a theme but changed one step (for example its reader now encrypts the page list), build the
+parser with the theme engine and replace only that method; lists and chapters keep coming from the engine:
+
+```lua
+local p = Engines.MangaThemesia({id = "OTAKIO_EXAMPLE", name = "Example", baseUrl = BASE, lang = "es", version = 1,
+	nsfw = false, extension = "otakio.example"})
+
+function p:prepareChapter(chapter, dt)
+	-- the site's own way to get the pages
+end
+
+return p
+```
+
+Example: `repo/native/mangatv.lua`. When such a native replaces a generated extension, retire the old id with
+`tools/remove_sources.py` and add it to `REPLACED_BY` in `source/assets/libs/extensions.lua`, so installed copies
+move to the native.
+
 ## What an extension can use
 
 - **`Http`**: `get`, `post`, `getDocument` (HTML), `postDocument`, `getJson`, `form` and `encode` (URL encoding),
@@ -101,8 +121,9 @@ call `coroutine.yield(false)` now and then.
   `Engines.buildInfo(info, description)` builds the details text, and `Engines.decodeSearch(query)` decodes a search.
 
 Extensions run in a **sandbox**: no `os`, `io`, `debug`, `require`, file system or app data, and settings are read-only.
-Only download what the site serves to any visitor. Don't work around logins, captchas, Cloudflare challenges or hotlink
-protection.
+Only download the free content the site serves to any visitor. A check that a browser passes on its own (for example a
+JavaScript proof of work) may be passed the way keiyoushi's extension for that site does it; see
+`repo/native/mangatube.lua`. Never logins, captchas a person has to solve, Cloudflare challenges or paid content.
 
 ## Testing
 

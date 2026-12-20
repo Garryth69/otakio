@@ -631,6 +631,9 @@ local function start(task)
 		local shown = plan.RealWidth / plan.Width
 		if not Textures.ensure(img2bytes(plan.RealWidth, h, shown)) then
 			Console.error("Not enough texture memory for a page slice")
+			-- the reader asks again every frame while the slice is missing: make it wait about half a second
+			plan.Wait = plan.Wait or {}
+			plan.Wait[k] = 30
 			done()
 			return finish(task)
 		end

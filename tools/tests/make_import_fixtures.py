@@ -44,6 +44,11 @@ def main():
         for i in range(1, 3):
             open(os.path.join(cd, "%02d.jpg" % i), "wb").write(page("D ch%d p%d" % (c, i)))
     open(os.path.join(d, "cover.jpg"), "wb").write(page("D cover", size=(400, 600), color=(120, 80, 200)))
+    # a long strip as some sites serve it (1440 x 10000 JPEG): the reader decodes it in slices
+    e = os.path.join(base, "E Long Strip")
+    os.makedirs(e, exist_ok=True)
+    for i in range(1, 3):
+        open(os.path.join(e, "%02d.jpg" % i), "wb").write(page("E strip %d" % i, size=(1440, 10000)))
     print("import fixtures written to", base)
 
 

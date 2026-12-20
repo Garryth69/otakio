@@ -1,6 +1,6 @@
 """Runs Otakio's Lua source engines on the PC (LuaJIT via lupa) with real HTTP.
 Used by probe_sources.py (health checks) and the tests."""
-import os, ssl, urllib.request, urllib.error
+import http.cookiejar, os, ssl, urllib.request, urllib.error
 from lupa import luajit21
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
@@ -54,6 +54,7 @@ function CreateManga(Name, Link, ImageLink, ParserID, RawLink, BrowserLink)
 end
 dofile(ROOT .. "/source/assets/libs/utils.lua")
 dofile(ROOT .. "/source/assets/libs/json.lua")
+dofile(ROOT .. "/source/assets/libs/sha256.lua")
 dofile(ROOT .. "/source/assets/libs/html.lua")
 dofile(ROOT .. "/source/assets/libs/http.lua")
 dofile(ROOT .. "/source/assets/libs/engines.lua")
@@ -126,6 +127,10 @@ class Engine:
     def __init__(self, timeout=15):
         self.timeout = timeout
         self.requests = 0
+        # the console's engine keeps cookies between requests (one shared curl cookie store per app run)
+        self.cookies = http.cookiejar.CookieJar()
+        self._open = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cookies),
+                                                 urllib.request.HTTPSHandler(context=_ctx)).open
         self.L = luajit21.LuaRuntime(unpack_returned_tuples=True)
         self.L.globals().PY_FETCH = self._fetch
         self.L.execute(BOOT, ROOT)
@@ -142,7 +147,7 @@ class Engine:
             h.setdefault("Content-Type", "application/x-www-form-urlencoded")
         try:
             req = urllib.request.Request(vita_url(url), data=data, headers=h, method=method)
-            with urllib.request.urlopen(req, timeout=self.timeout, context=_ctx) as r:
+            with self._open(req, timeout=self.timeout) as r:
                 return self._seen(r.read().decode("utf8", "replace"))
         except urllib.error.HTTPError as e:
             # 403/429/503 from a datacenter IP (CI runners) often means "blocked", not "site down"
@@ -167,7 +172,7 @@ class Engine:
         h.update(headers)
         try:
             req = urllib.request.Request(vita_url(url), headers=h)
-            with urllib.request.urlopen(req, timeout=self.timeout, context=_ctx) as r:
+            with self._open(req, timeout=self.timeout) as r:
                 return r.read(4 * 1024 * 1024)
         except urllib.error.HTTPError as e:
             return e.read(4096)
