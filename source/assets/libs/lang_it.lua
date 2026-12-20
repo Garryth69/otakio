@@ -141,6 +141,7 @@ Language.Italian = {
 		REPO_MIHON = "Repo Mihon · %d fonti su %d funzionano in Otakio", REPO_NEEDS_UPDATE = "%s richiede un Otakio più recente", N_REPOS = "%d repository", N_REPO = "%d repository",
 		LANG_EN = "Inglese", LANG_PT = "Portoghese", LANG_ES = "Spagnolo", LANG_FR = "Francese", LANG_DE = "Tedesco", LANG_IT = "Italiano",
 		LANG_RU = "Russo", LANG_JA = "Giapponese", LANG_ZH = "Cinese",
+		LANG_KO = "Coreano", LANG_ID = "Indonesiano", LANG_VI = "Vietnamita", LANG_TH = "Thailandese", LANG_TR = "Turco", LANG_PL = "Polacco",
 		LANG_MULTI = "Multilingua", LANG_OTHER = "Altre",
 		PROTECTED_CHAPTER = "Questo capitolo è protetto dal sito e non è ancora supportato",
 		-- importa

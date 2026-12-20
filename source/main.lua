@@ -206,6 +206,23 @@ local function preloadData()
 		for langName, _ in pairs(Language) do
 			loadFontString = loadFontString .. (LanguageNames and LanguageNames[langName] and LanguageNames[langName][langName] or "")
 		end
+		-- the active language's own words for the navigation, the header and the settings menus (Korean, Thai and the
+		-- Vietnamese, Polish and Turkish letters aren't in the sets above); rawget skips the English fallback
+		local active = Settings.Language == "Default" and GetSystemLanguageName and GetSystemLanguageName() or Settings.Language
+		local LS = active ~= "English" and Language[active]
+		if type(LS) == "table" then
+			local words = {}
+			for _, group in ipairs({rawget(LS, "APP"), rawget(LS.OTAKIO or {}, "NAV"), rawget(LS, "SETTINGS"), rawget(LS, "SETTINGS_DESCRIPTION")}) do
+				if type(group) == "table" then
+					for _, v in pairs(group) do
+						if type(v) == "string" then
+							words[#words + 1] = v
+						end
+					end
+				end
+			end
+			loadFontString = loadFontString .. "\n" .. table.concat(words, "")
+		end
 		stage("fonts")
 		-- start-up renders only the basic Latin set of the two fonts the Library draws most, so it shows up at once
 		-- (about 10 ms per glyph on the Vita); the other sizes get their basic set right after, in the background, then

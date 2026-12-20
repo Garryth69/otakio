@@ -7,8 +7,8 @@
 **Manga reader for the PS Vita**: library, reader, offline downloads, `.cbz`/`.zip` import and backups.
 A fork of [NOBORU](https://github.com/Creckeryop/NOBORU), with features inspired by [Mihon](https://github.com/mihonapp/mihon).
 
-Interface in English, Portuguese (Brazil), Spanish, French, German, Italian, Russian, Japanese and Chinese
-(Simplified and Traditional).
+Interface in English, Portuguese (Brazil), Spanish, French, German, Italian, Russian, Japanese, Chinese (Simplified and
+Traditional), Korean, Indonesian, Vietnamese, Thai, Turkish and Polish.
 
 | | |
 |---|---|

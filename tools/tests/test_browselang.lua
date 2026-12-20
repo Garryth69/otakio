@@ -5,7 +5,7 @@ System = {}
 Console = {write = function() end, error = function() end}
 LAUNCHED = false
 Settings = {NSFW = false, FavouriteParsers = {}, ParserLanguage = "DIF"}
-local LANG_MAP = {all = "DIF", en = "ENG", ["pt-BR"] = "BRA", pt = "PRT", tr = "TUR", ja = "JAP"}
+local LANG_MAP = {all = "DIF", en = "ENG", ["pt-BR"] = "BRA", pt = "PRT", tr = "TUR", ja = "JAP", uk = "UKR"}
 Engines = {toParserLang = function(iso) return LANG_MAP[iso] or string.upper(iso) end}
 dofile(root .. "/source/assets/libs/parser.lua")
 
@@ -72,30 +72,46 @@ eqset(names(), "multia,multib,ensite", "Portuguese turned off")
 eq(Settings.ParserLanguage, "DIF", "reset to all")
 eq(BrowseLanguageIsos(), nil, "all languages -> no preference")
 
--- "other" languages list the installed codes
+-- the source language groups are the interface languages; any other language (Arabic, Ukrainian...) is "other"
+LANG_MAP.ar, LANG_MAP.ko, LANG_MAP.th = "ARA", "KOR", "THA"
+eq(SourceLangGroupOfIso("ar"), "other", "Arabic: other")
+eq(SourceLangGroupOfIso("uk"), "other", "Ukrainian: other")
+eq(SourceLangGroupOfIso("ko"), "ko", "Korean group")
+eq(SourceLangGroupOfIso("th"), "th", "Thai group")
+eq(#SOURCE_LANG_GROUPS, 16, "15 interface language groups (Chinese once) and other")
+
+-- "other" languages list the installed codes (Turkish has a group of its own: off unless chosen)
+src("uksite", "uk")
 src("trsite", "tr")
 Settings.ExtLanguages = {en = true, other = true}
 refresh()
-eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,TUR", "other languages")
+eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,UKR", "other languages")
+Settings.ParserLanguage = "UKR"
+refresh()
+eqset(names(), "multia,uksite,multib", "Ukrainian filter")
+Settings.ExtLanguages = {en = true, tr = true}
 Settings.ParserLanguage = "TUR"
 refresh()
+eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,TUR", "Turkish group")
 eqset(names(), "multia,trsite,multib", "Turkish filter")
+eq(table.concat(BrowseLanguageIsos(), ","), "tr,en", "Turkish multi-language source languages")
 
 -- no choice made: languages of the installed sources (Portuguese once)
 Settings.ExtLanguages = {}
 Settings.ParserLanguage = "DIF"
 refresh()
-eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,PRT,TUR", "no choice")
+eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,PRT,TUR,UKR", "no choice")
 -- every language chosen, sources in each language (raw Japanese/Chinese too)
 for _, iso in ipairs({"es", "fr", "de", "it", "ru", "ja", "zh"}) do
 	LANG_MAP[iso] = ({es = "ESP", fr = "FRA", de = "DEU", it = "ITA", ru = "RUS", ja = "JAP", zh = "CHN"})[iso]
 	src(iso .. "site", iso)
 end
 local raw = Parser:new("rawsite", "https://rawsite", "RAW", "rawsite", 1)
-Settings.ExtLanguages = {en = true, pt = true, es = true, fr = true, de = true, it = true, ru = true, ja = true, zh = true, other = true}
+Settings.ExtLanguages = {en = true, pt = true, es = true, fr = true, de = true, it = true, ru = true, ja = true, zh = true, tr = true,
+	other = true}
 Settings.ParserLanguage = "DIF"
 refresh()
-eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,PRT,ESP,FRA,DEU,ITA,RUS,JAP,CHN,TUR", "every language")
+eq(table.concat(GetParserLanguages(), ","), "DIF,ENG,PRT,ESP,FRA,DEU,ITA,RUS,JAP,CHN,TUR,UKR", "every language")
 local expect = {
 	ENG = {"multia,multib,ensite", "en"},
 	PRT = {"brsite,multia,ptsite,multib", "pt-br,pt,en"},
@@ -106,7 +122,8 @@ local expect = {
 	RUS = {"multia,rusite,multib", "ru,en"},
 	JAP = {"jasite,multia,rawsite,multib", "ja,en"},
 	CHN = {"multia,rawsite,multib,zhsite", "zh,zh-hk,en"},
-	TUR = {"multia,trsite,multib", nil}
+	TUR = {"multia,trsite,multib", "tr,en"},
+	UKR = {"multia,uksite,multib", nil}
 }
 for code, e in pairs(expect) do
 	Settings.ParserLanguage = code

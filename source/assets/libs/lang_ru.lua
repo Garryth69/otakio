@@ -141,6 +141,7 @@ Language.Russian = {
 		REPO_MIHON = "Репозиторий Mihon · в Otakio работают %d из %d источников", REPO_NEEDS_UPDATE = "%s требует более новую версию Otakio", N_REPOS = "Репозиториев: %d", N_REPO = "Репозиториев: %d",
 		LANG_EN = "Английский", LANG_PT = "Португальский", LANG_ES = "Испанский", LANG_FR = "Французский", LANG_DE = "Немецкий", LANG_IT = "Итальянский",
 		LANG_RU = "Русский", LANG_JA = "Японский", LANG_ZH = "Китайский",
+		LANG_KO = "Корейский", LANG_ID = "Индонезийский", LANG_VI = "Вьетнамский", LANG_TH = "Тайский", LANG_TR = "Турецкий", LANG_PL = "Польский",
 		LANG_MULTI = "Многоязычные", LANG_OTHER = "Другие",
 		PROTECTED_CHAPTER = "Эта глава защищена сайтом и пока не поддерживается",
 		-- import

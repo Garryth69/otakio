@@ -485,7 +485,13 @@ local LANG_GROUPS = {
 	{id = "it", label = "LANG_IT", codes = {it = true}},
 	{id = "ru", label = "LANG_RU", codes = {ru = true}},
 	{id = "ja", label = "LANG_JA", codes = {ja = true}},
-	{id = "zh", label = "LANG_ZH", codes = {zh = true, ["zh-Hans"] = true, ["zh-Hant"] = true, ["zh-hans"] = true, ["zh-hant"] = true}}
+	{id = "zh", label = "LANG_ZH", codes = {zh = true, ["zh-Hans"] = true, ["zh-Hant"] = true, ["zh-hans"] = true, ["zh-hant"] = true}},
+	{id = "ko", label = "LANG_KO", codes = {ko = true}},
+	{id = "id", label = "LANG_ID", codes = {id = true, ["in"] = true}},
+	{id = "vi", label = "LANG_VI", codes = {vi = true}},
+	{id = "th", label = "LANG_TH", codes = {th = true}},
+	{id = "tr", label = "LANG_TR", codes = {tr = true}},
+	{id = "pl", label = "LANG_PL", codes = {pl = true}}
 }
 -- multi-language sources have no chip: they show up under every language (or under the languages they list)
 local MULTI_GROUP = {id = "all", label = "LANG_MULTI", codes = {all = true, multi = true}}
@@ -533,6 +539,42 @@ local function langChipLabel(g)
 		return L()[g.label]
 	end
 	return string.upper(g.id)
+end
+
+---Language chips that fit in the row, as {g, x, w}: when even the short codes don't fit, the row scrolls so the
+---selected chip stays visible (only whole chips are drawn)
+local function chipLayout()
+	local groups, items, total = activeGroups(), {}, 0
+	local sel = 1
+	for i, g in ipairs(groups) do
+		local w = Font.getTextWidth(FONT16, langChipLabel(g)) + 24
+		items[i] = {g = g, w = w}
+		total = total + w + 8
+		if g.id == Ext.lang then
+			sel = i
+		end
+	end
+	local first = 1
+	if total - 8 > X1 - X0 then
+		-- start at the first chip that still lets the selected one end inside the row
+		local span = 0
+		for i = sel, 1, -1 do
+			span = span + items[i].w + (i < sel and 8 or 0)
+			if span > X1 - X0 then
+				break
+			end
+			first = i
+		end
+	end
+	local out, x = {}, X0
+	for i = first, #items do
+		if x + items[i].w > X1 then
+			break
+		end
+		out[#out + 1] = {g = items[i].g, x = x, w = items[i].w}
+		x = x + items[i].w + 8
+	end
+	return out
 end
 
 ---Set of language groups from a list of ISO codes (a multi-language extension's "langs": {"en", "es"...})
@@ -814,13 +856,10 @@ function Ext.input(oldPad, pad, oldTouch, touch)
 			x = x + w + 8
 		end
 	elseif oldTouch.x and not touch.x and oldTouch.y >= 96 and oldTouch.y < EXT_TOP - 4 then
-		local x = X0
-		for _, g in ipairs(activeGroups()) do
-			local w = Font.getTextWidth(FONT16, langChipLabel(g)) + 24
-			if oldTouch.x >= x and oldTouch.x <= x + w then
-				setLangGroup(g.id)
+		for _, c in ipairs(chipLayout()) do
+			if oldTouch.x >= c.x and oldTouch.x <= c.x + c.w then
+				setLangGroup(c.g.id)
 			end
-			x = x + w + 8
 		end
 	end
 	local tapped = Ext.list:input(oldPad, pad, oldTouch, touch)
@@ -956,9 +995,8 @@ function Ext.draw()
 	for i = 1, #TABS do
 		x = x + UI.chip(x, 60, Ext.tabLabel(i), Ext.tab == i) + 8
 	end
-	x = X0
-	for _, g in ipairs(activeGroups()) do
-		x = x + UI.chip(x, 98, langChipLabel(g), Ext.lang == g.id) + 8
+	for _, c in ipairs(chipLayout()) do
+		UI.chip(c.x, 98, langChipLabel(c.g), Ext.lang == c.g.id)
 	end
 end
 

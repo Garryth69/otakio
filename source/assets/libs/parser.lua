@@ -148,10 +148,13 @@ function GetAllParsers()
 end
 
 ---Source language groups the user can switch on/off (Extensions chips and Browse). "all" = multi-language sources.
-SOURCE_LANG_GROUPS = {"en", "pt", "es", "fr", "de", "it", "ru", "ja", "zh", "other"}
+SOURCE_LANG_GROUPS = {"en", "pt", "es", "fr", "de", "it", "ru", "ja", "zh", "ko", "id", "vi", "th", "tr", "pl", "other"}
 
 ---NOBORU/Otakio catalog code -> language group id
-local CODE_GROUP = {ENG = "en", BRA = "pt", PRT = "pt", ESP = "es", FRA = "fr", DEU = "de", ITA = "it", RUS = "ru", JAP = "ja", CHN = "zh", DIF = "all"}
+local CODE_GROUP = {
+	ENG = "en", BRA = "pt", PRT = "pt", ESP = "es", FRA = "fr", DEU = "de", ITA = "it", RUS = "ru", JAP = "ja", CHN = "zh",
+	KOR = "ko", IDN = "id", VIE = "vi", THA = "th", TUR = "tr", POL = "pl", DIF = "all"
+}
 
 ---Language group of a Mihon/ISO code ("pt-BR" -> "pt", "all" -> "all", unknown -> "other")
 function SourceLangGroupOfIso(iso)
@@ -200,7 +203,10 @@ local function parserLangEnabled(v)
 end
 
 ---Browse filter code of each language group (Portuguese covers both pt-BR "BRA" and pt "PRT" sources)
-local GROUP_CODE = {en = "ENG", pt = "PRT", es = "ESP", fr = "FRA", de = "DEU", it = "ITA", ru = "RUS", ja = "JAP", zh = "CHN"}
+local GROUP_CODE = {
+	en = "ENG", pt = "PRT", es = "ESP", fr = "FRA", de = "DEU", it = "ITA", ru = "RUS", ja = "JAP", zh = "CHN", ko = "KOR",
+	id = "IDN", vi = "VIE", th = "THA", tr = "TUR", pl = "POL"
+}
 
 ---Browse filter code -> the one code its group uses ("BRA" -> "PRT"); codes outside the groups stay as they are
 local function browseCode(code)
@@ -226,7 +232,8 @@ end
 -- Browse filter -> content languages a multi-language source should ask for (first = preferred)
 local BROWSE_ISOS = {
 	ENG = {"en"}, PRT = {"pt-br", "pt", "en"}, ESP = {"es-la", "es", "en"}, FRA = {"fr", "en"}, DEU = {"de", "en"},
-	ITA = {"it", "en"}, RUS = {"ru", "en"}, JAP = {"ja", "en"}, CHN = {"zh", "zh-hk", "en"}
+	ITA = {"it", "en"}, RUS = {"ru", "en"}, JAP = {"ja", "en"}, CHN = {"zh", "zh-hk", "en"}, KOR = {"ko", "en"},
+	IDN = {"id", "en"}, VIE = {"vi", "en"}, THA = {"th", "en"}, TUR = {"tr", "en"}, POL = {"pl", "en"}
 }
 
 ---@return table|nil ISO codes of the Browse language filter (nil = all languages): multi-language extensions use it

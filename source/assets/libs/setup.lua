@@ -19,7 +19,8 @@ local steps = {}
 ---App language -> source language group ticked by default
 APP_LANG_GROUP = {
 	English = "en", PortugueseBR = "pt", Spanish = "es", French = "fr", German = "de", Italian = "it",
-	Russian = "ru", Japanese = "ja", ChineseSimplified = "zh", ChineseTraditional = "zh"
+	Russian = "ru", Japanese = "ja", ChineseSimplified = "zh", ChineseTraditional = "zh", Korean = "ko",
+	Indonesian = "id", Vietnamese = "vi", Thai = "th", Turkish = "tr", Polish = "pl"
 }
 local current = 0
 
@@ -165,7 +166,8 @@ steps = {
 		items = function()
 			local set = Settings.ExtLanguages
 			local preset = type(set) == "table" and next(set) ~= nil
-			local mine = APP_LANG_GROUP[Settings.Language] or (Settings.Language == "Default" and APP_LANG_GROUP[GetSystemLanguageName and GetSystemLanguageName() or ""]) or "en"
+			local mine = APP_LANG_GROUP[Settings.Language] or (Settings.Language == "Default" and
+				APP_LANG_GROUP[GetSystemLanguageName and GetSystemLanguageName() or ""]) or "en"
 			local items = {}
 			for _, g in ipairs(Screens.EXTENSIONS.langGroups()) do
 				local checked

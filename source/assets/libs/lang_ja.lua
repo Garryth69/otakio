@@ -141,6 +141,7 @@ Language.Japanese = {
 		REPO_MIHON = "Mihonリポジトリ · %d / %d 件のソースがOtakioで動作", REPO_NEEDS_UPDATE = "%s には新しいOtakioが必要です", N_REPOS = "%d個のリポジトリ", N_REPO = "%d個のリポジトリ",
 		LANG_EN = "英語", LANG_PT = "ポルトガル語", LANG_ES = "スペイン語", LANG_FR = "フランス語", LANG_DE = "ドイツ語", LANG_IT = "イタリア語",
 		LANG_RU = "ロシア語", LANG_JA = "日本語", LANG_ZH = "中国語",
+		LANG_KO = "韓国語", LANG_ID = "インドネシア語", LANG_VI = "ベトナム語", LANG_TH = "タイ語", LANG_TR = "トルコ語", LANG_PL = "ポーランド語",
 		LANG_MULTI = "多言語", LANG_OTHER = "その他",
 		PROTECTED_CHAPTER = "この話はサイトで保護されており、まだ対応していません",
 		-- import

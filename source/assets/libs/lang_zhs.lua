@@ -141,6 +141,7 @@ Language.ChineseSimplified = {
 		REPO_MIHON = "Mihon 仓库 · %d / %d 个来源可在 Otakio 中使用", REPO_NEEDS_UPDATE = "%s 需要更新版本的 Otakio", N_REPOS = "%d 个仓库", N_REPO = "%d 个仓库",
 		LANG_EN = "英语", LANG_PT = "葡萄牙语", LANG_ES = "西班牙语", LANG_FR = "法语", LANG_DE = "德语", LANG_IT = "意大利语",
 		LANG_RU = "俄语", LANG_JA = "日语", LANG_ZH = "中文",
+		LANG_KO = "韩语", LANG_ID = "印尼语", LANG_VI = "越南语", LANG_TH = "泰语", LANG_TR = "土耳其语", LANG_PL = "波兰语",
 		LANG_MULTI = "多语言", LANG_OTHER = "其他",
 		PROTECTED_CHAPTER = "此章节受网站保护，暂不支持",
 		-- import

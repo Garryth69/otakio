@@ -47,6 +47,7 @@ Settings = {
 	LibraryFilter = "All",
 	Categories = {},
 	ExtLanguages = {},
+	ExtLangGroups = 2, -- version of the source language groups (2: ko, id, vi, th, tr, pl split from "other")
 	ShowFPS = false,
 	UIFontSize = "Normal",
 	ReaderLook = {} -- page colors: readersheet.lua (ReaderLook.get completes it)
@@ -302,6 +303,13 @@ function settings.load()
 					local set = {}
 					for _, id in ipairs(SOURCE_LANG_GROUPS) do
 						if new.ExtLanguages[id] == true then
+							set[id] = true
+						end
+					end
+					-- Korean, Indonesian, Vietnamese, Thai, Turkish and Polish used to be part of "Other": a saved
+					-- choice that had "Other" keeps showing them now that they are groups of their own
+					if set.other and new.ExtLangGroups ~= 2 then
+						for _, id in ipairs({"ko", "id", "vi", "th", "tr", "pl"}) do
 							set[id] = true
 						end
 					end

@@ -10,9 +10,12 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEMES = ["Otakio", "AMOLED", "Dark", "Sakura", "Light", "Ocean", "Matcha", "Crimson"]
-# System language ids (see language.lua): English, Japanese, French, Spanish, German, Italian, Russian,
-# Traditional and Simplified Chinese, Brazilian Portuguese
-LANGS = {1: "en", 0: "ja", 2: "fr", 3: "es", 4: "de", 5: "it", 8: "ru", 10: "zht", 11: "zhs", 17: "pt"}
+# System language ids (see language.lua): English, Japanese, French, Spanish, German, Italian, Russian, Korean,
+# Traditional and Simplified Chinese, Polish, Brazilian Portuguese, Turkish
+LANGS = {1: "en", 0: "ja", 2: "fr", 3: "es", 4: "de", 5: "it", 8: "ru", 9: "ko", 10: "zht", 11: "zhs", 16: "pl", 17: "pt",
+         19: "tr", 101: "id", 102: "vi", 103: "th"}
+# interface languages the Vita has no system language for: chosen in the app's settings instead (ids above 100 are ours)
+APP_ONLY = {101: "Indonesian", 102: "Vietnamese", 103: "Thai"}
 # offline scenarios that together reach every tab, dialog and side sheet (name, extra arguments, shot interval)
 SCENARIOS = {
     "alltabs": (["--seed-library", "12"], 45),
@@ -34,8 +37,10 @@ def run(job):
     extra, every = SCENARIOS[scenario]
     tag = "%s_%s_%s" % (scenario, theme, LANGS[lang])
     shots = os.path.join(out, "shots", tag)
-    cmd = [sys.executable, os.path.join(HERE, "sim.py"), scenario, "--theme", theme, "--lang", str(lang),
+    cmd = [sys.executable, os.path.join(HERE, "sim.py"), scenario, "--theme", theme, "--lang", str(1 if lang in APP_ONLY else lang),
            "--shots-every", str(every), "--outdir", shots] + extra
+    if lang in APP_ONLY:
+        cmd += ["--set", 'Language = "%s"' % APP_ONLY[lang]]
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
     text = p.stdout + p.stderr
     issues = [l.strip()[3:] for l in text.splitlines() if l.strip().startswith("UI ")]

@@ -8,11 +8,13 @@ Thanks for helping! Bug reports, source fixes, new sources and translations are 
 
 ## Ground rules for sources
 
-Otakio only reads sites that a normal browser can open without tricks. A source is **not** accepted if it needs:
+Otakio reads the free content a normal browser shows every visitor. An extension may do what keiyoushi's extension
+for the same site does to get it: pass a check the browser passes on its own (a JavaScript proof of work, a cookie
+set by the site's script), sign requests like the site's web app, send the expected Referer, or decode images the
+site's own reader decodes. A source is **not** accepted if it needs:
 
-- bypassing Cloudflare or any other JavaScript/anti-bot challenge;
-- defeating hotlink protection, image scrambling or deliberate encryption;
-- logging in, or API keys taken from the site's web app;
+- a captcha a person has to solve, or a Cloudflare "Just a moment" page;
+- logging in;
 - paid or DRM-protected content.
 
 Site owners can ask for their site to be removed: see the extension repository's `REMOVAL.md`.
@@ -99,9 +101,16 @@ Missing keys fall back to English.
   any `%d`/`%s` placeholders that differ from English. Placeholders must match.
 - **Add a language:**
   1. Copy `lang_en.lua` to `lang_<code>.lua` and rename the table (`Language.<Name>`).
-  2. In `source/assets/libs/language.lua`, add the code to the load list, and the name to `ORDER`, `NATIVE`
-     and `SYSTEM`. Map the Vita system language id in `SYSTEM_LANGUAGE` if one exists.
-  3. Run `check_lang.py` and `python tools/tests/sim.py lang`.
+  2. In `source/assets/libs/language.lua`, add the code to the load list, and the name to `ORDER`, `NATIVE`,
+     `SYSTEM` and `LanguageNames.English`. Map the Vita system language id in `SYSTEM_LANGUAGE` if one exists.
+  3. In `source/assets/libs/setup.lua`, map the name to its source language group in `APP_LANG_GROUP` (the
+     languages the first-run setup ticks).
+  4. Add it to `LANGS` in `tools/tests/ui_audit.py` (a language the Vita has no system id for goes in `APP_ONLY`).
+  5. Run `check_lang.py`, `python tools/tests/sim.py lang` and
+     `python tools/tests/ui_audit.py --out <dir> --themes Otakio --langs <id>`, and look at the contact sheets.
+
+  The engine draws text one character at a time, without right-to-left layout or joined letters, so scripts that
+  need them (Arabic, Hebrew, the Indic scripts) can't be interface languages yet.
 
 ## License
 

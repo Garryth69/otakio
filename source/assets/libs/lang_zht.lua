@@ -141,6 +141,7 @@ Language.ChineseTraditional = {
 		REPO_MIHON = "Mihon 儲存庫 · %d / %d 個來源可在 Otakio 中使用", REPO_NEEDS_UPDATE = "%s 需要較新版本的 Otakio", N_REPOS = "%d 個儲存庫", N_REPO = "%d 個儲存庫",
 		LANG_EN = "英文", LANG_PT = "葡萄牙文", LANG_ES = "西班牙文", LANG_FR = "法文", LANG_DE = "德文", LANG_IT = "義大利文",
 		LANG_RU = "俄文", LANG_JA = "日文", LANG_ZH = "中文",
+		LANG_KO = "韓文", LANG_ID = "印尼文", LANG_VI = "越南文", LANG_TH = "泰文", LANG_TR = "土耳其文", LANG_PL = "波蘭文",
 		LANG_MULTI = "多語言", LANG_OTHER = "其他",
 		PROTECTED_CHAPTER = "此章節受網站保護，目前尚不支援",
 		-- import
