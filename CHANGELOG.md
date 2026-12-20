@@ -2,6 +2,31 @@
 
 All notable changes to Otakio. Each `## x.y.z` section becomes the notes of the GitHub release with that tag.
 
+## 1.1.7
+
+### Added
+- **Six new interface languages:** Korean, Indonesian, Vietnamese, Thai, Turkish and Polish (16 in all). On a Vita set
+  to Korean, Polish or Turkish the app starts in that language; the others are picked in More > Language.
+- **Source languages match the interface:** Korean, Indonesian, Vietnamese, Thai, Turkish and Polish sources have
+  their own group (Extensions chips, the Browse language filter, More > Active languages and the first-run setup)
+  instead of "Other". Every other language stays under "Other". Anyone who had "Other" checked keeps seeing these
+  sources: the new groups are checked for them once. Multi-language sources (MangaToon, Lector Hentai...) ask for the
+  chosen language, with English as the fallback.
+
+### Changed
+- **The language chips scroll:** with 17 chips the row no longer fits, so it follows the selected one.
+- **Faster first screens in Korean and Thai:** the menu words of the active language are prepared at start.
+
+### Fixed
+- **Long strip pages wait before retrying:** when a slice of a long page found no texture memory, the reader asked
+  for it again on every frame; it now waits about half a second.
+- **Comizy, MangaBuddy and Toonily.me** show chapter pages again (their sites moved the page list).
+- **ReadSNK, Read Chainsaw Man, Read Jujutsu Kaisen, One Punch Man, Tokyo Ghoul, One Piece, Kingdom, Nanatsu no
+  Taizai and Solo Leveling** list chapters and pages again on their sites' new layout.
+- Installs of the retired Manga TV extension move to the new native one.
+
+Installed 1.1.6 apps get the source fixes above through the catalog's engine patch, without updating.
+
 ## 1.1.6
 
 ### Added
